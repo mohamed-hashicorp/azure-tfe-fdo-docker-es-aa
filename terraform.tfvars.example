@@ -1,0 +1,53 @@
+# ---- General ----
+prefix          = "tfe"
+location        = "westeurope"
+subscription_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+
+# ---- Network ----
+vnet_address_space    = ["10.10.0.0/16"]
+subnet_address_prefix = "10.10.1.0/24"
+
+# ---- VMSS ----
+vmss_sku            = "Standard_D4s_v3"
+vmss_instance_count = 2
+os_disk_size_gb     = 30
+admin_username      = "azureuser"
+ssh_public_key      = "ssh-rsa AAAA..."
+
+# ---- SSH Debug NAT Pool ----
+ssh_nat_port_start = 2222
+ssh_nat_port_end   = 2230
+
+# ---- Redis ----
+redis_sku = "Balanced_B1" # Azure Managed Redis SKU — Balanced_B1 for dev, Balanced_B3+ for production
+
+# ---- PostgreSQL ----
+db_version        = "16"
+db_admin_username = "tfeadmin"
+db_storage_mb     = 32768
+db_sku            = "GP_Standard_D2s_v3"
+tfe_database_password = "ChangeMe123!"
+tfe_db_name       = "tfedb"
+
+# ---- Storage ----
+storage_account_tier     = "Standard"
+storage_replication_type = "LRS"
+blob_container_name      = "tfe-blob"
+
+# ---- DNS / ACME ----
+aws_region       = "eu-west-1"
+hosted_zone_name = "example.com"
+dns_record       = "tfe.example.com"
+dns_ttl          = 60
+acme_server_url  = "https://acme-v02.api.letsencrypt.org/directory"
+# acme_server_url = "https://acme-staging-v02.api.letsencrypt.org/directory"
+acme_min_days_remaining = 30
+email            = "admin@example.com"
+
+# ---- TFE ----
+tfe_image_tag           = "v202401-1"
+tfe_license             = "xxxx..."
+tfe_encryption_password = "ChangeMe123!"
+tfe_admin_password      = "ChangeMe123!"
+certs_dir               = "/etc/terraform-enterprise/certs"
+data_dir                = "/opt/terraform-enterprise/data"
